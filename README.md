@@ -3,8 +3,8 @@
 청취 기록을 넣으면 많이 들은 장르와 가수를 분석해서, 취향에 맞는 곡·플레이리스트·아티스트를 추천해 주는 웹사이트입니다.
 PHP + MySQL(XAMPP)로 만들었고, 팀장 노트북이 공개 서버 역할을 합니다.
 
-**사이트 주소: https://plop-cloak-degraded.ngrok-free.dev** (고정 주소, 서버를 다시 켜도 그대로)
-처음 들어가면 ngrok 안내 화면이 한 번 나와요 → **Visit Site** 를 누르면 사이트로 넘어갑니다.
+**사이트 주소: https://laptop-on15110l.taila34fad.ts.net** (Tailscale 고정 주소, 서버를 다시 켜도 그대로)
+예비 주소: https://plop-cloak-degraded.ngrok-free.dev (ngrok, 학교 인터넷에서는 막힘 / 처음에 **Visit Site** 클릭)
 
 ---
 
@@ -94,13 +94,19 @@ GitHub Secrets (Settings → Secrets and variables → Actions)
 
 ### 사이트 켜기
 1. XAMPP 제어판에서 **MySQL Start** (Apache 는 켜지 않아도 됩니다)
-2. `서버열기_ngrok.bat` 더블클릭 → 검은 창 2개(PHP 서버, ngrok)가 뜹니다. **둘 다 닫지 마세요.**
-3. 공개 주소는 항상 **https://plop-cloak-degraded.ngrok-free.dev** 입니다.
+2. `서버열기_고정주소.bat` 더블클릭 → PHP 서버 창이 뜹니다. **닫지 마세요.**
+3. 공개 주소는 항상 **https://laptop-on15110l.taila34fad.ts.net** 입니다. (Tailscale Funnel, 노트북을 다시 켜도 자동으로 유지)
+
+   | 파일 | 주소 | 비고 |
+   |---|---|---|
+   | `서버열기_고정주소.bat` | https://laptop-on15110l.taila34fad.ts.net | 기본. Spotify 연결 가능 |
+   | `서버열기_ngrok.bat` | https://plop-cloak-degraded.ngrok-free.dev | 학교 인터넷에서 막힘. Spotify 연결 가능 |
+   | `서버열기.bat` | 켤 때마다 바뀌는 ○○○.trycloudflare.com | 비상용. Spotify 는 주소를 매번 등록해야 함 |
 4. 검은 창을 닫거나 노트북이 꺼지거나 절전되면 사이트도 꺼집니다. 발표 날에는 전원을 꽂고 절전을 꺼 두세요.
 
 > 다른 노트북에서 처음 켤 때는 ngrok 계정 인증이 필요합니다: dashboard.ngrok.com → **Your Authtoken** 의 복사 버튼 →
 > PowerShell 에서 `ngrok config add-authtoken (복사한 토큰)` 한 번 실행. (토큰은 비밀번호와 같으니 공유 금지)
-> 예전 `서버열기.bat`(Cloudflare, 켤 때마다 주소가 바뀜)은 더 이상 쓰지 않습니다.
+> 고정 주소를 끄려면: 명령 프롬프트에서 `tailscale funnel --https=443 off`
 
 ### 처음 설치할 때 (이미 완료)
 | 순서 | 할 일 |
@@ -185,7 +191,9 @@ GitHub Secrets (Settings → Secrets and variables → Actions)
 | `style.css` | 화면 디자인 |
 | `songs_basic.csv` | 기본 곡 (500곡 + J-POP, 제목·가수·장르·유튜브 주소) |
 | `docs/AI_HANDOFF.md` | 다른 AI(ChatGPT 등)에게 붙여 넣으면 이 프로젝트를 이어서 작업할 수 있는 인수인계 문서 |
-| `서버열기_ngrok.bat` | 서버 켜기 (PHP 서버 + ngrok 고정 주소) |
+| `서버열기_고정주소.bat` | 서버 켜기 (PHP 서버 + Tailscale 고정 주소) |
+| `서버열기_ngrok.bat` | 서버 켜기 (PHP 서버 + ngrok 주소) |
+| `서버열기.bat` | 서버 켜기 (PHP 서버 + Cloudflare 임시 주소) |
 | `deploy.bat` | 서버 배포 스크립트 (GitHub Actions 가 실행) |
 | `.github/workflows/deploy.yml` | 자동 배포 설정 |
 | `setup_ssh.ps1` / `setup_deploy_key.ps1` | 서버 노트북 SSH·배포 키 설정 (처음 한 번) |

@@ -47,12 +47,13 @@
 - XAMPP: **MySQL만 켠다** (MariaDB 10.4.32). Apache는 쓰지 않는다.
 - PHP 8.2.12 (XAMPP 내장) / **ZipArchive 없음** (그래서 import_lib.php 에 직접 만든 zip 읽기 코드가 있음) / 업로드 최대 40MB
 - 웹 서버: `php -S 127.0.0.1:8080` (PHP 내장 서버, **한 번에 요청 하나만 처리** → 오래 걸리는 작업이 있으면 사이트 전체가 멈춤)
-- 외부 공개: **ngrok 무료 고정 주소** `https://plop-cloak-degraded.ngrok-free.dev`
+- 외부 공개(기본): **Tailscale Funnel 고정 주소** `https://laptop-on15110l.taila34fad.ts.net` → `서버열기_고정주소.bat` (`tailscale funnel --bg 8080`, 재부팅해도 유지). Funnel 이 넘겨주는 Host 는 ts.net 주소 그대로, `X-Forwarded-Proto: https`
+- 외부 공개(예비): **ngrok 무료 고정 주소** `https://plop-cloak-degraded.ngrok-free.dev`
   - 처음 방문자에게 ngrok 안내 화면이 한 번 나옴 → Visit Site
   - 한 달 1GB, 2만 요청 한도
 - 서버 켜기: XAMPP에서 MySQL Start → `서버열기_ngrok.bat` 더블클릭 → 검은 창 2개(PHP, ngrok)를 닫지 않는다.
-- 예전 방식 `서버열기.bat`(Cloudflare 임시 주소)은 더 이상 쓰지 않는다.
-- **학교 네트워크(학교 데스크톱)는 ngrok 주소를 차단한다.** 발표는 서버 노트북에서 `http://127.0.0.1:8080`으로 직접 시연하고, 다른 사람은 휴대폰 데이터로 접속하도록 안내한다. (VPN 등으로 학교 차단을 우회하라고 권하지 않는다)
+- `서버열기.bat`(Cloudflare 임시 주소)은 비상용. 주소가 매번 바뀌어 Spotify 복귀 주소 등록이 매번 필요하다.
+- **학교 네트워크(학교 데스크톱)는 ngrok 주소를 차단한다.** 그래서 Tailscale 고정 주소를 만들었다(학교 PC에서 열리는지 발표 전 확인 필요). 그래도 막히면 발표는 서버 노트북에서 `http://127.0.0.1:8080`으로 직접 시연하고, 다른 사람은 휴대폰 데이터로 접속하도록 안내한다. (VPN 등으로 학교 차단을 우회하라고 권하지 않는다)
 - 2026-12-03에 MySQL 권한 테이블(mysql/db)이 손상되어 XAMPP 백업으로 복구한 적이 있다. (원본은 `C:\xampp\mysql\corrupt_backup_1203`) 그 뒤로 `db.php`는 설정 계정이 안 되면 root(비밀번호 없음)로 접속한다.
 
 ---
@@ -104,7 +105,7 @@
 | `style.css` | 전체 디자인 (보라색 계열, 강조는 배경색) |
 | `songs_basic.csv` | 기본 곡 500곡 (제목, 가수, 장르, 유튜브 주소) |
 | `deploy.bat`, `.github/workflows/deploy.yml`, `setup_ssh.ps1`, `setup_deploy_key.ps1` | 자동 배포 |
-| `서버열기_ngrok.bat` | 서버 켜기 |
+| `서버열기_고정주소.bat` / `서버열기_ngrok.bat` / `서버열기.bat` | 서버 켜기 (Tailscale 고정 / ngrok / Cloudflare 임시) |
 | `config.example.php`, `spotify_config.example.php` | 설정 예시 (실제 파일은 서버에만) |
 
 ---
@@ -197,7 +198,7 @@
 - ngrok 고정 주소, 자동 배포
 
 - 내 정보: 비밀번호 바꾸기, 다크 모드(theme.js)
-- 스포티파이 복귀 주소: Spotify 대시보드 'My Spotify App'에 ngrok 주소와 `http://127.0.0.1:8080/spotify_callback.php` 등록 완료. 서버 `spotify_config.php`의 `$SPOTIFY_REDIRECT_URIS`에도 둘 다 있음. 개발 모드 허용 사용자 3/5명 (박준열, 권아영, 김민성)
+- 스포티파이 복귀 주소: Spotify 대시보드 'My Spotify App'에 `https://laptop-on15110l.taila34fad.ts.net/spotify_callback.php`, ngrok 주소, `http://127.0.0.1:8080/spotify_callback.php` 등록 완료(2026-12-10, 새 개발자 약관 동의함). 서버 `spotify_config.php`의 `$SPOTIFY_REDIRECT_URIS`에도 셋 다 있음. 개발 모드 허용 사용자 3/5명 (박준열, 권아영, 김민성)
 - 12-03 작업분은 모두 GitHub에 push 완료 (8754b61, b1fffa4)
 
 남은 일 (사용자가 직접 해야 하는 것):
