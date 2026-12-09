@@ -73,8 +73,8 @@ $csrf = sp_csrf();
         </h1>
 
         <p>
-            데이터 수집 안내를 확인하고 내 Spotify 계정을 연결하세요.<br>
-            최근 청취 기록을 가져와 나만의 기록 목록에서 볼 수 있어요.
+            데이터 수집 안내를 확인하고 내 Spotify 계정을 연결하십시오.<br>
+            최근 청취 기록을 가져와 나만의 기록 목록에서 볼 수 있습니다.
         </p>
 
         <ol class="sp-steps">
@@ -86,15 +86,15 @@ $csrf = sp_csrf();
 
     <?php if ($storageError): ?>
         <p class="sp-alert" role="alert">
-            기록 저장 공간을 준비하지 못했어요.
-            운영자가 DB의 테이블 생성 권한을 확인해야 해요.
+            기록 저장 공간을 준비하지 못했습니다.
+            운영자가 DB의 테이블 생성 권한을 확인해야 합니다.
         </p>
     <?php elseif (!$ready): ?>
         <p class="sp-alert" role="status">
             <b>Spotify 연결 준비 중</b><br>
-            운영자가 연결 설정을 완료하면 이용할 수 있어요.
+            운영자가 연결 설정을 완료하면 이용할 수 있습니다.
             아래 안내는 미리 확인할 수 있고,
-            지금은 Spotify로 이동하거나 데이터를 가져오지 않아요.
+            지금은 Spotify로 이동하거나 데이터를 가져오지 않습니다.
         </p>
     <?php endif; ?>
 
@@ -103,7 +103,7 @@ $csrf = sp_csrf();
         <section class="sp-card" aria-labelledby="consent-title">
             <span class="sp-label">데이터 수집·이용 안내</span>
 
-            <h2 id="consent-title">연결 전에 확인해 주세요</h2>
+            <h2 id="consent-title">연결 전에 확인해 주십시오</h2>
 
             <dl class="sp-policy">
                 <dt>수집·이용 주체</dt>
@@ -231,7 +231,7 @@ $csrf = sp_csrf();
 
                 <p class="sp-muted">
                     다음 화면에서 Spotify가 요청 권한을 다시 안내합니다.
-                    비밀번호는 Spotify 공식 로그인 화면에서만 입력하세요.
+                    비밀번호는 Spotify 공식 로그인 화면에서만 입력하십시오.
                 </p>
             </form>
         </section>
@@ -243,7 +243,7 @@ $csrf = sp_csrf();
                 <h2>
                     <?= $linked
                         ? 'Spotify 연결됨'
-                        : '아직 연결하지 않았어요'
+                        : '아직 연결하지 않았습니다'
                     ?>
                 </h2>
 
@@ -269,17 +269,17 @@ $csrf = sp_csrf();
                             <button type="submit" class="sp-auto-btn"><?= $on ? '끄기' : '켜기' ?></button>
                         </div>
                         <?php if (!$on): ?>
-                            <p class="sp-muted">아래 <b>최근 기록 가져오기</b> 버튼을 눌렀을 때만 가져와요.</p>
+                            <p class="sp-muted">아래 <b>최근 기록 가져오기</b> 버튼을 눌렀을 때만 가져옵니다.</p>
                         <?php elseif ($running): ?>
                             <p class="sp-muted">
-                                30분마다 가져와요 · 다음 약 <?= h($last['next_at']) ?>
+                                30분마다 가져옵니다 · 다음 약 <?= h($last['next_at']) ?>
                                 <?php if ($mine): ?>
                                     · 마지막 <?= h($mine['at']) ?>
                                     (<?= $mine['ok'] ? '새 기록 ' . (int) $mine['new_count'] . '건' : '실패: ' . h($mine['message']) ?>)
                                 <?php endif; ?>
                             </p>
                         <?php else: ?>
-                            <p class="sp-muted">지금은 잠시 멈춰 있어요. 그동안은 아래 버튼으로 가져와 주세요.</p>
+                            <p class="sp-muted">지금은 잠시 멈춰 있습니다. 그동안은 아래 버튼으로 가져와 주십시오.</p>
                         <?php endif; ?>
                     </form>
                 <?php endif; ?>
@@ -315,8 +315,8 @@ $csrf = sp_csrf();
                 <?php endif; ?>
 
                 <p class="sp-muted">
-                    한 번에 최근 50곡까지 가져오며, 같은 기록은 여러 번 가져와도 한 번만 세요.<br>
-                    새 곡의 장르는 같은 가수의 곡을 따르고, 파일로 올린 기록과의 중복은 따로 걸러 내지 않아요.
+                    한 번에 최근 50곡까지 가져오며, 같은 기록은 여러 번 가져와도 한 번만 셉니다.<br>
+                    새 곡의 장르는 같은 가수의 곡을 따르고, 파일로 올린 기록과의 중복은 따로 걸러 내지 않습니다.
                 </p>
             </section>
 
@@ -325,8 +325,8 @@ $csrf = sp_csrf();
 
                 <p>
                     이 사이트에 저장한 내 Spotify 기록과 인증 정보를
-                    삭제해요. JSON으로 올린 기록과
-                    Spotify 원본 기록은 유지돼요.
+                    삭제합니다. JSON으로 올린 기록과
+                    Spotify 원본 기록은 유지됩니다.
                 </p>
 
                 <form method="post" action="spotify_sync.php">
@@ -373,17 +373,17 @@ $csrf = sp_csrf();
             </section>
 
             <section class="sp-card">
-                <h2>연결이 안 되나요?</h2>
+                <h2>연결이 안 됩니까?</h2>
 
                 <p>
-                    현재는 팀 프로젝트 테스트 서비스예요.
+                    현재는 팀 프로젝트 테스트 서비스입니다.
                     운영자가 Spotify 개발자 앱의 허용 사용자로 등록한
-                    계정만 데이터를 가져올 수 있어요.
+                    계정만 데이터를 가져올 수 있습니다.
                 </p>
 
                 <p class="sp-muted">
                     로그인은 됐지만 접근이 거절되면 운영자에게
-                    Spotify 계정의 허용 목록 등록을 요청해 주세요.
+                    Spotify 계정의 허용 목록 등록을 요청해 주십시오.
                 </p>
             </section>
         </aside>
@@ -400,10 +400,10 @@ $csrf = sp_csrf();
 
         <?php if (!$rows): ?>
             <div class="sp-empty">
-                <b>아직 가져온 기록이 없어요.</b>
+                <b>아직 가져온 기록이 없습니다.</b>
                 <p>
                     계정을 연결하면 여기에 곡 제목,
-                    가수, 청취 시각이 표시돼요.
+                    가수, 청취 시각이 표시됩니다.
                 </p>
             </div>
         <?php else: ?>

@@ -16,13 +16,13 @@ sp_check_post();
 
 if (($_POST['consent'] ?? '') !== 'yes') {
     sp_finish(
-        '데이터 수집·이용에 동의해야 Spotify를 연결할 수 있어요.'
+        '데이터 수집·이용에 동의해야 Spotify를 연결할 수 있습니다.'
     );
 }
 
 if (!spotify_ready()) {
     sp_finish(
-        '아직 Spotify 연결 준비 중이에요. 운영자가 앱 설정을 완료한 뒤 이용해 주세요.'
+        '아직 Spotify 연결 준비 중입니다. 운영자가 앱 설정을 완료한 뒤 이용해 주십시오.'
     );
 }
 
@@ -49,7 +49,7 @@ if (
         !== rawurldecode($expectedPath)
 ) {
     sp_finish(
-        '현재 접속 주소와 Spotify 복귀 주소 설정이 달라요. 운영자가 현재 사이트의 /spotify_callback.php 주소로 설정해야 해요.'
+        '현재 접속 주소와 Spotify 복귀 주소 설정이 다릅니다. 운영자가 현재 사이트의 /spotify_callback.php 주소로 설정해야 합니다.'
     );
 }
 

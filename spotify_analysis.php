@@ -16,7 +16,7 @@ function sp_analysis_user_lock($conn, $uid) {
     $stmt->bind_param('s', $uid);
     $stmt->execute();
     if (!$stmt->get_result()->fetch_row()) {
-        throw new RuntimeException('사용자 정보를 찾지 못했어요. 다시 로그인해 주세요.');
+        throw new RuntimeException('사용자 정보를 찾지 못했습니다. 다시 로그인해 주십시오.');
     }
 }
 
@@ -88,7 +88,7 @@ function sp_store_history($conn, $uid, $rows, $expectedLink) {
     $lock->bind_param('s', $lockName);
     $lock->execute();
     if ((int) $lock->get_result()->fetch_row()[0] !== 1) {
-        throw new RuntimeException('다른 기록을 처리 중이에요. 잠시 후 다시 시도해 주세요.');
+        throw new RuntimeException('다른 기록을 처리 중입니다. 잠시 후 다시 시도해 주십시오.');
     }
     try {
         $conn->begin_transaction();
@@ -102,7 +102,7 @@ function sp_store_history($conn, $uid, $rows, $expectedLink) {
                 || empty($user['refresh_token'])
                 || $user['refresh_token'] !== ($expectedLink['refresh_token'] ?? null)
                 || $user['consent_at'] !== ($expectedLink['consent_at'] ?? null)) {
-                throw new RuntimeException('Spotify 데이터 이용 안내에 동의하고 계정을 다시 연결해 주세요.');
+                throw new RuntimeException('Spotify 데이터 이용 안내에 동의하고 계정을 다시 연결해 주십시오.');
             }
             $save = $conn->prepare('INSERT INTO spotify_user_history
                 (user_id, event_key, track_id, title, artist, played_at) VALUES (?, ?, ?, ?, ?, ?)

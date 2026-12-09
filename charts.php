@@ -95,9 +95,6 @@ function chart_url($change) {
     <div class="chips">
       <a class="chip <?= !$recent ? 'on' : '' ?>" href="<?= h(chart_url(['p' => ''])) ?>">전체 기간</a>
       <a class="chip <?= $recent ? 'on' : '' ?>" href="<?= h(chart_url(['p' => '30'])) ?>">최근 30일</a>
-      <span style="width:12px"></span>
-      <a class="chip <?= !$real ? 'on' : '' ?>" href="<?= h(chart_url(['who' => ''])) ?>">가상 사용자 포함</a>
-      <a class="chip <?= $real ? 'on' : '' ?>" href="<?= h(chart_url(['who' => 'real'])) ?>">실제 사용자만</a>
     </div>
     <p class="small muted">순위는 <b>들은 사람 수</b> 순서예요. (같으면 재생 횟수 순) 한 사람이 많이 들은 곡보다 여러 사람이 들은 곡이 위로 와요.</p>
   </section>

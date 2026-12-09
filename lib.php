@@ -582,6 +582,32 @@ function side_nav($conn, $active) {
     document.addEventListener('DOMContentLoaded', function () {
       var links = document.querySelectorAll('.side-sub a');
       links.forEach(function (a) { if (!document.getElementById(a.dataset.sec)) a.hidden = true; });
+
+      // 바로가기를 누르면 '띡' 하고 바뀌지 않고 그 부분까지 부드럽게 스크롤해서 내려갑니다. (약 0.6초)
+      //   - 브라우저 설정에서 '움직임 줄이기'를 켠 사람은 바로 이동
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function smoothTo(el) {
+        var start = window.scrollY, end = el.getBoundingClientRect().top + start - 16, t0 = null, dur = 600;
+        if (reduce || Math.abs(end - start) < 2) { window.scrollTo(0, end); return; }
+        function step(now) {
+          if (t0 === null) t0 = now;
+          var p = Math.min(1, (now - t0) / dur);
+          var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // 천천히 출발 → 빠르게 → 천천히 도착
+          window.scrollTo(0, start + (end - start) * ease);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var target = document.getElementById(a.dataset.sec);
+          if (!target) return;                                  // 없는 부분이면 원래대로 이동
+          e.preventDefault();
+          history.replaceState(null, '', '#' + a.dataset.sec);  // 주소창의 #위치도 바꿔 둠 (새로고침해도 그 위치)
+          smoothTo(target);
+        });
+      });
+
       if (!('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {

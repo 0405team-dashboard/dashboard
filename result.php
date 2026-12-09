@@ -41,7 +41,7 @@ $playlistName = ['발라드' => '새벽 감성 발라드', '인디' => '잔잔�
                  '힙합' => '리듬 타는 힙합', 'K-POP' => '신나는 K-POP', '팝' => '귀에 꽂히는 팝',
                  '일렉트로닉' => '심장이 뛰는 일렉트로닉', '록' => '볼륨 올리는 록', '재즈' => '느긋한 재즈 한 잔',
                  '클래식' => '마음이 차분해지는 클래식', '메탈' => '묵직한 메탈', '컨트리' => '햇살 같은 컨트리·포크',
-                 '레게' => '여유로운 레게'];
+                 '레게' => '여유로운 레게', 'J-POP' => '감성 가득 J-POP'];
 $playlistDesc = ['발라드'     => '마음을 천천히 울리는 감성 발라드',
                  '인디'       => '가볍게 흘려 듣기 좋은 밴드·인디 음악',
                  'R&B'        => '밤에 어울리는 부드러운 R&B',
@@ -54,7 +54,8 @@ $playlistDesc = ['발라드'     => '마음을 천천히 울리는 감성 발라
                  '클래식'     => '공부하거나 쉴 때 듣기 좋은 클래식',
                  '메탈'       => '강렬한 사운드의 메탈',
                  '컨트리'     => '어쿠스틱 기타가 편안한 컨트리·포크',
-                 '레게'       => '느긋한 리듬의 레게'];
+                 '레게'       => '느긋한 리듬의 레게',
+                 'J-POP'      => '일본 감성 팝과 밴드 음악'];
 
 // 추천 플레이리스트에 쓸 장르: 곡이 너무 적은 장르(예: 재즈 1곡)는 플레이리스트가 빈약하므로 뺍니다.
 // (차트와 '최다 장르'에는 그대로 나옵니다)
@@ -253,15 +254,6 @@ $reason = $artist ? $artist['genre'] . ' 장르를 ' . share($a, $artist['genre'
   <!-- 4-1. 또래와 비교: 연령대·성별이 같은 사람들의 평균 장르 비율과 비교 -->
   <section id="sec-peers">
     <h2 class="sec-title">또래와 비교</h2>
-    <p class="small muted peer-basis">
-      <?php if ($withDemo): ?>
-        기준: <b>가상 사용자 포함</b> (실제 <?= $realN ?>명 · 가상 <?= $demoN ?>명) · <a href="result.php?peer=real#sec-peers">실제 사용자만 보기</a>
-      <?php else: ?>
-        기준: <b>실제 사용자만</b> (<?= $realN ?>명) · <a href="result.php#sec-peers">가상 사용자 포함해서 보기</a>
-      <?php endif; ?>
-      · <?= PEER_MIN ?>명 미만인 그룹은 보여 주지 않아요.
-    </p>
-
     <?php if (!$me['age_group'] && !$me['gender']): ?>
       <form class="panel row-between" method="post" action="profile.php">
         <input type="hidden" name="token" value="<?= h(form_token()) ?>">

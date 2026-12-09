@@ -147,7 +147,7 @@ GitHub Secrets (Settings → Secrets and variables → Actions)
 | 가상 사용자 (관리자) | 취향 유형 6가지로 가상 사용자 40·80·120명 생성 (연령대·성별은 유형과 상관없이 고르게) → "함께 들은 곡" 추천이 작동하도록. 아이디 `demo_001` 형식, 로그인 불가, 버튼 하나로 전부 삭제 |
 | 곡 관리 (관리자) | CSV 로 곡 추가, 장르·제목·가수·유튜브 주소 고치기, 중복 곡 합치기, 가수 사진 |
 
-곡 데이터: 기본 500곡 (`songs_basic.csv`, K-POP·발라드·인디·R&B·힙합)
+곡 데이터: 기본 곡 `songs_basic.csv` (K-POP·발라드·인디·R&B·힙합 500곡 + J-POP)
 체험 계정: minseong / 1234, jiwoo / 1234, newbie / 1234 (기록 없음)
 
 ---
@@ -183,7 +183,7 @@ GitHub Secrets (Settings → Secrets and variables → Actions)
 | `reset.php` | 내 청취 기록 지우기 |
 | `spotify*.php` | 스포티파이 연결 |
 | `style.css` | 화면 디자인 |
-| `songs_basic.csv` | 기본 곡 500곡 (제목, 가수, 장르, 유튜브 주소) |
+| `songs_basic.csv` | 기본 곡 (500곡 + J-POP, 제목·가수·장르·유튜브 주소) |
 | `docs/AI_HANDOFF.md` | 다른 AI(ChatGPT 등)에게 붙여 넣으면 이 프로젝트를 이어서 작업할 수 있는 인수인계 문서 |
 | `서버열기_ngrok.bat` | 서버 켜기 (PHP 서버 + ngrok 고정 주소) |
 | `deploy.bat` | 서버 배포 스크립트 (GitHub Actions 가 실행) |

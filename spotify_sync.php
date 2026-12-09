@@ -19,7 +19,7 @@ try {
     if ($action === 'withdraw') {
         if (($_POST['confirm'] ?? '') !== 'yes') {
             sp_finish(
-                '연결 해제 및 데이터 삭제 확인란을 선택해 주세요.'
+                '연결 해제 및 데이터 삭제 확인란을 선택해 주십시오.'
             );
         }
 
@@ -71,7 +71,7 @@ try {
         unset($_SESSION['sp_pending']);
 
         sp_finish(
-            '동의를 철회했어요. 이 사이트의 Spotify 연결 정보와 개인 청취 기록을 삭제했어요. Spotify 앱 권한은 아래 링크에서 별도로 해제할 수 있어요.'
+            '동의를 철회했습니다. 이 사이트의 Spotify 연결 정보와 개인 청취 기록을 삭제했습니다. Spotify 앱 권한은 아래 링크에서 별도로 해제할 수 있습니다.'
         );
     }
 
@@ -79,16 +79,16 @@ try {
     if ($action === 'autosync_on' || $action === 'autosync_off') {
         sp_autosync_set_user($conn, $uid, $action === 'autosync_on');
         sp_finish($action === 'autosync_on'
-            ? '자동 가져오기를 켰어요. 30분마다 최근 기록을 가져와요.'
-            : '자동 가져오기를 껐어요. 이제 버튼을 눌렀을 때만 기록을 가져와요.');
+            ? '자동 가져오기를 켰습니다. 30분마다 최근 기록을 가져옵니다.'
+            : '자동 가져오기를 껐습니다. 이제 버튼을 눌렀을 때만 기록을 가져옵니다.');
     }
 
     if ($action !== 'sync') {
-        sp_finish('지원하지 않는 요청이에요.');
+        sp_finish('지원하지 않는 요청입니다.');
     }
 
     if (!spotify_ready()) {
-        sp_finish('Spotify 연결 준비 중이에요.');
+        sp_finish('Spotify 연결 준비 중입니다.');
     }
 
     $user = sp_user($conn, $uid);
@@ -102,7 +102,7 @@ try {
 
         if (time() - $lastSync->getTimestamp() < 30) {
             sp_finish(
-                '방금 기록을 확인했어요. 30초 후 다시 시도해 주세요.'
+                '방금 기록을 확인했습니다. 30초 후 다시 시도해 주십시오.'
             );
         }
     }
@@ -114,7 +114,7 @@ try {
     );
 } catch (Throwable $e) {
     $message = $e instanceof mysqli_sql_exception
-        ? 'DB 저장 작업을 완료하지 못했어요. 운영자에게 확인해 주세요.'
+        ? 'DB 저장 작업을 완료하지 못했습니다. 운영자에게 확인해 주십시오.'
         : $e->getMessage();
 
     sp_finish($message);

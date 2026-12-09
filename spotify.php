@@ -6,6 +6,12 @@ require_once __DIR__ . '/spotify_analysis.php';
 //   spotify_config.php 에 $SPOTIFY_REDIRECT_URIS (여러 개)를 적어 두면, 그중 지금 주소(호스트)와 같은 것을 씁니다.
 //   예) ngrok 주소로 들어오면 ngrok 복귀 주소, 노트북에서 127.0.0.1:8080 으로 들어오면 127.0.0.1 복귀 주소
 //   ※ 여기 적은 주소는 Spotify 개발자 대시보드의 Redirect URIs 에도 글자 하나 다르지 않게 등록해야 합니다.
+// Cloudflare 임시 주소(○○○.trycloudflare.com)로 들어온 경우: 주소가 켤 때마다 바뀌므로 지금 주소로 복귀 주소를 만듭니다.
+//   ※ 이 주소도 Spotify 개발자 대시보드의 Redirect URIs 에 등록되어 있어야 연결됩니다. (서버를 다시 켜서 주소가 바뀌면 새로 등록)
+$spHostNow = strtolower($_SERVER['HTTP_HOST'] ?? '');
+if (preg_match('/^[a-z0-9-]+\.trycloudflare\.com$/', $spHostNow)) {
+    $SPOTIFY_REDIRECT_URIS = array_merge($SPOTIFY_REDIRECT_URIS ?? [], ['https://' . $spHostNow . '/spotify_callback.php']);
+}
 if (!empty($SPOTIFY_REDIRECT_URIS) && is_array($SPOTIFY_REDIRECT_URIS)) {
     $spHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
     foreach ($SPOTIFY_REDIRECT_URIS as $spUri) {
@@ -85,7 +91,7 @@ function sp_check_post() {
 
     if (!$valid) {
         http_response_code(403);
-        exit('요청이 만료되었어요. 이전 화면을 새로고침하고 다시 시도해 주세요.');
+        exit('요청이 만료되었습니다. 이전 화면을 새로고침하고 다시 시도해 주십시오.');
     }
 }
 
@@ -100,7 +106,7 @@ function sp_finish($message) {
 function spotify_http($method, $url, $headers = [], $body = null) {
     if (!function_exists('curl_init')) {
         throw new RuntimeException(
-            '서버의 PHP cURL 확장을 켜 주세요.'
+            '서버의 PHP cURL 확장을 켜 주십시오.'
         );
     }
 
@@ -125,7 +131,7 @@ function spotify_http($method, $url, $headers = [], $body = null) {
 
     if ($raw === false) {
         throw new RuntimeException(
-            'Spotify와 연결하지 못했어요. 서버의 인터넷 및 인증서 설정을 확인해 주세요.'
+            'Spotify와 연결하지 못했습니다. 서버의 인터넷 및 인증서 설정을 확인해 주십시오.'
         );
     }
 
@@ -140,7 +146,7 @@ if ($status === 400) {
 
     $reasons = [
         'invalid_client' =>
-            '앱 인증 정보를 확인해야 합니다. Client ID와 Client Secret이 같은 앱의 현재 값인지 확인해 주세요.',
+            '앱 인증 정보를 확인해야 합니다. Client ID와 Client Secret이 같은 앱의 현재 값인지 확인해 주십시오.',
         'invalid_grant' =>
             '인증 코드 또는 갱신 토큰이 거부되었습니다. 인증 코드 만료·재사용 여부와 로그인 요청/토큰 요청의 복귀 주소 일치를 확인해야 합니다.',
         'invalid_request' =>
@@ -170,28 +176,28 @@ if ($status === 400) {
 
     if ($status === 401) {
         throw new RuntimeException(
-            'Spotify 인증이 만료되었어요. 다시 연결해 주세요.',
+            'Spotify 인증이 만료되었습니다. 다시 연결해 주십시오.',
             401
         );
     }
 
     if ($status === 403) {
         throw new RuntimeException(
-            'Spotify가 접근을 허용하지 않았어요. 운영자에게 테스트 사용자 허용 목록과 앱 권한을 확인해 달라고 요청해 주세요.',
+            'Spotify가 접근을 허용하지 않았습니다. 운영자에게 테스트 사용자 허용 목록과 앱 권한을 확인해 달라고 요청해 주십시오.',
             403
         );
     }
 
     if ($status === 429) {
         throw new RuntimeException(
-            'Spotify 요청 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
+            'Spotify 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주십시오.',
             429
         );
     }
 
     if ($status < 200 || $status >= 300 || !is_array($data)) {
         throw new RuntimeException(
-            'Spotify 요청을 완료하지 못했어요. 다시 시도하거나 계정을 재연결해 주세요. (HTTP '
+            'Spotify 요청을 완료하지 못했습니다. 다시 시도하거나 계정을 재연결해 주십시오. (HTTP '
             . $status . ')',
             $status
         );
@@ -280,7 +286,7 @@ function spotify_access_token($conn, $uid) {
         || empty($user['refresh_token'])
     ) {
         throw new RuntimeException(
-            '동의 화면에서 Spotify 계정을 먼저 연결해 주세요.'
+            '동의 화면에서 Spotify 계정을 먼저 연결해 주십시오.'
         );
     }
 
@@ -291,7 +297,7 @@ function spotify_access_token($conn, $uid) {
 
     if (empty($token['access_token'])) {
         throw new RuntimeException(
-            '인증 정보를 받지 못했어요. 다시 연결해 주세요.'
+            '인증 정보를 받지 못했습니다. 다시 연결해 주십시오.'
         );
     }
 
@@ -319,7 +325,7 @@ function spotify_sync($conn, $uid, $token) {
 
     if (!isset($data['items']) || !is_array($data['items'])) {
         throw new RuntimeException(
-            '청취 기록 응답을 읽지 못했어요.'
+            '청취 기록 응답을 읽지 못했습니다.'
         );
     }
 
@@ -331,9 +337,9 @@ function spotify_sync($conn, $uid, $token) {
         fill_missing_youtube($conn, 10);
     } catch (Throwable $e) {
     }
-    return '최근 기록을 확인했어요. 새 기록 ' . $saved['new']
+    return '최근 기록을 확인했습니다. 새 기록 ' . $saved['new']
         . '건을 저장했고 분석에 ' . $saved['analysis']
-        . '건을 새로 반영했어요. 내 분석·청취 차트에서 확인해 주세요.';
+        . '건을 새로 반영했습니다. 내 분석·청취 차트에서 확인해 주십시오.';
 }
 
 /* =====================================================================
@@ -438,7 +444,7 @@ function spotify_box($conn, $uid) {
         <h2 style="margin:0 0 8px">Spotify 청취 기록 연결</h2>
 
         <p>
-            내 Spotify 계정으로 로그인하고 최근 들은 음악을 확인해 보세요.
+            내 Spotify 계정으로 로그인하고 최근 들은 음악을 확인해 보십시오.
         </p>
 
         <a class="btn primary" href="spotify_connect.php">
@@ -447,8 +453,8 @@ function spotify_box($conn, $uid) {
 
         <p class="small muted">
             <?= spotify_ready()
-                ? '데이터 수집 안내를 확인한 후 연결할 수 있어요.'
-                : '현재 연결 준비 중이에요. 데이터 수집 안내 화면은 미리 확인할 수 있어요.'
+                ? '데이터 수집 안내를 확인한 후 연결할 수 있습니다.'
+                : '현재 연결 준비 중입니다. 데이터 수집 안내 화면은 미리 확인할 수 있습니다.'
             ?>
         </p>
     </section>

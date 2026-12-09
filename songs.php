@@ -296,7 +296,7 @@ foreach (array_merge(array_values($byVideo), array_values($byName)) as $g) {
         <tr><td>Dynamite</td><td>BTS</td><td>K-POP</td><td>https://www.youtube.com/watch?v=…</td></tr>
       </table>
       <ul class="small muted">
-        <li>장르는 발라드, 인디, R&amp;B, 힙합, K-POP, 팝, 일렉트로닉, 록, 재즈, 클래식 중 하나로 쓰면 추천 플레이리스트 이름이 맞게 나옵니다.</li>
+        <li>장르는 발라드, 인디, R&amp;B, 힙합, K-POP, J-POP, 팝, 일렉트로닉, 록, 재즈, 클래식 중 하나로 쓰면 추천 플레이리스트 이름이 맞게 나옵니다.</li>
         <li>제목과 가수가 같은 곡이 이미 있으면 건너뜁니다. 같은 파일을 두 번 올려도 곡이 두 번 들어가지 않습니다.</li>
         <li>유튜브 주소를 비우면 재생 버튼이 "가수 + 제목" 유튜브 검색으로 연결됩니다.</li>
       </ul>

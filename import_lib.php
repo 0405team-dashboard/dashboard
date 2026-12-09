@@ -316,6 +316,11 @@ function normalize_genre($genre) {
         return 'K-POP';
     }
 
+    // J-POP (일본 팝·록·애니송): 록·팝 보다 먼저 확인해야 '일본 록'이 J-POP 으로 들어갑니다.
+    if (preg_match('/j[\s-]?pop|j[\s-]?rock|japanese|anime|anison|city pop|shibuya-kei|vocaloid/', $g)) {
+        return 'J-POP';
+    }
+
     // 발라드
     if (preg_match('/ballad/', $g)) {
         return '발라드';

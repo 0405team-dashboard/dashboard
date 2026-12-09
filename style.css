@@ -43,7 +43,8 @@ h1, h2, h3, p { margin: 0; }
 
 /* 추천 플레이리스트 */
 .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
-           align-items: start; }   /* 카드마다 자기 내용만큼만 길어지게 (한 카드 목록을 열어도 옆 카드는 그대로) */
+           align-items: stretch; }   /* 세 카드 높이를 똑같이 (곡 목록은 카드 아래 따로 열리므로 카드 높이에 영향 없음) */
+.pl .tag { margin-top: auto; }      /* 기준 태그·곡 목록 보기·전체 재생 버튼을 카드 맨 아래로 모아서 세 카드 버튼 줄을 맞춤 */
 /* 플레이리스트 [전체 재생] 버튼 */
 .playall { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;
            background: var(--accent); color: #fff; border-radius: 8px; padding: 10px 12px;
