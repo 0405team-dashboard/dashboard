@@ -1,0 +1,327 @@
+/* 전체 화면 */
+.sp-page {
+    max-width: 1120px;
+    margin: auto;
+    padding: 24px;
+    color: #24213c;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    line-height: 1.65;
+}
+
+.sp-page * {
+    box-sizing: border-box;
+}
+
+.sp-page a {
+    color: #4934a0;
+    text-underline-offset: 4px;
+}
+
+/* 상단 메뉴 */
+.sp-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 22px;
+}
+
+.sp-nav span {
+    margin-left: auto;
+}
+
+/* 큰 제목 박스: 연보라색 배경 */
+.sp-hero {
+    background: #eeeafb;
+    color: #24213c;
+    border: 1px solid #d5cdf6;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.sp-kicker,
+.sp-label {
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+.sp-kicker {
+    color: #4a3a9c;
+}
+
+.sp-label {
+    color: #746c8a;
+}
+
+.sp-hero h1 {
+    color: #24213c;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.35;
+    margin: 16px 0;
+}
+
+.sp-hero p {
+    color: #706987;
+}
+
+/* 연결 순서 안내: 클릭 버튼이 아님 */
+.sp-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+    margin: 24px 0 0;
+}
+
+.sp-steps li {
+    background: transparent;
+    color: #706987;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    font-size: 14px;
+    cursor: default;
+}
+
+.sp-steps li:not(:last-child)::after {
+    content: "→";
+    margin-left: 10px;
+    color: #a398c5;
+}
+
+/* 본문 배치 */
+.sp-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.sp-columns > * {
+    min-width: 0;
+}
+
+/* 흰색 카드 */
+.sp-card {
+    background: #fff;
+    border: 1px solid #dedbea;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+
+.sp-card h2 {
+    color: #24213c;
+    font-size: 22px;
+    margin: 8px 0 18px;
+}
+
+/* 데이터 수집 안내 */
+.sp-policy {
+    margin: 0;
+}
+
+.sp-policy dt {
+    color: #24213c;
+    font-weight: 750;
+    margin-top: 18px;
+}
+
+.sp-policy dd {
+    margin: 4px 0 0;
+    color: #514b63;
+}
+
+.sp-muted {
+    color: #70697f;
+    font-size: 13px;
+}
+
+/* 동의 영역 */
+.sp-form {
+    border-top: 1px solid #e5e2ed;
+    margin-top: 24px;
+    padding-top: 24px;
+}
+
+.sp-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sp-checkbox input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #4a3a9c;
+}
+
+/* 실제 동작 버튼 */
+.sp-button {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #4a3a9c;
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.sp-button:hover {
+    background: #392b80;
+}
+
+.sp-button:focus-visible,
+.sp-page a:focus-visible {
+    outline: 3px solid #9478f4;
+    outline-offset: 4px;
+}
+
+/* 삭제 버튼 */
+.sp-danger {
+    background: #fff;
+    color: #a62f3a;
+    border: 1px solid #deb8bd;
+}
+
+.sp-danger:hover {
+    background: #fff2f3;
+}
+
+/* 설정이 준비되지 않은 버튼 */
+.sp-button:disabled,
+.sp-button:disabled:hover {
+    background: #dedbe5;
+    color: #665e74;
+    cursor: not-allowed;
+}
+
+.sp-cancel {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+/* 상태 안내 */
+.sp-alert {
+    padding: 18px 22px;
+    background: #fff7df;
+    border: 1px solid #edd799;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+/* 기록이 없는 상태 */
+.sp-empty {
+    text-align: center;
+    padding: 40px 16px;
+    background: #f8f7fc;
+    border: 1px dashed #d5cdf6;
+    border-radius: 12px;
+}
+
+/* 청취 기록 표 */
+.sp-table-wrap {
+    overflow-x: auto;
+}
+
+.sp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.sp-table th,
+.sp-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #ece9f2;
+}
+
+.sp-table th {
+    font-size: 13px;
+    color: #70697f;
+}
+
+.sp-table td:last-child {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* 작은 화면에서만 적용되는 배치 */
+@media (max-width: 760px) {
+    .sp-page {
+        padding: 16px;
+    }
+
+    .sp-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .sp-hero {
+        padding: 26px;
+    }
+
+    .sp-card {
+        padding: 22px;
+    }
+
+    .sp-nav {
+        gap: 14px;
+        font-size: 14px;
+    }
+
+    .sp-table th,
+    .sp-table td {
+        padding: 12px 6px;
+    }
+}
+/* 다크 모드 (theme.js 가 <html data-theme="dark"> 를 붙였을 때) */
+html[data-theme="dark"] .sp-page, html[data-theme="dark"] .sp-hero, html[data-theme="dark"] .sp-hero h1,
+html[data-theme="dark"] .sp-card h2, html[data-theme="dark"] .sp-policy dt { color: #ebe8f5; }
+html[data-theme="dark"] .sp-hero p, html[data-theme="dark"] .sp-steps li, html[data-theme="dark"] .sp-policy dd,
+html[data-theme="dark"] .sp-muted, html[data-theme="dark"] .sp-label, html[data-theme="dark"] .sp-table th { color: #a29db8; }
+html[data-theme="dark"] .sp-page a, html[data-theme="dark"] .sp-kicker { color: #a596f2; }
+html[data-theme="dark"] .sp-hero { background: #2a2546; }
+html[data-theme="dark"] .sp-card, html[data-theme="dark"] .sp-danger { background: #1e1b2b; border-color: #35304a; }
+html[data-theme="dark"] .sp-empty { background: #1a1726; }
+html[data-theme="dark"] .sp-alert { background: #3a3120; color: #f3dfa8; }
+html[data-theme="dark"] .sp-danger { color: #ff8a80; }
+html[data-theme="dark"] .sp-danger:hover { background: #3a1f24; }
+
+/* 자동 가져오기 상태 (켜짐 초록 / 대기·멈춤 노랑 / 꺼짐 회색) */
+.sp-auto { border: 1px solid #dedbea; border-left-width: 5px; border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+.sp-auto p { margin: 6px 0 0; }
+.sp-auto-head { display: flex; align-items: center; gap: 8px; }
+.sp-auto-head .sp-auto-btn { margin-left: auto; }
+.sp-auto-dot { width: 10px; height: 10px; border-radius: 50%; background: #9a96a8; flex: none; }
+.sp-auto-on { border-color: #2e9e57; background: #eef8f1; }
+.sp-auto-on .sp-auto-dot { background: #2e9e57; box-shadow: 0 0 0 3px rgba(46, 158, 87, .2); }
+.sp-auto-wait, .sp-auto-stalled { border-color: #d39b22; background: #fdf6e6; }
+.sp-auto-wait .sp-auto-dot, .sp-auto-stalled .sp-auto-dot { background: #d39b22; }
+.sp-auto-off { border-color: #b9b5c6; background: #f6f5f9; }
+html[data-theme="dark"] .sp-auto-on { background: #17301f; border-color: #3fae68; }
+html[data-theme="dark"] .sp-auto-wait, html[data-theme="dark"] .sp-auto-stalled { background: #332a14; border-color: #c9952a; }
+html[data-theme="dark"] .sp-auto-off { background: #24212f; border-color: #4a4560; }
+
+/* 내 계정 자동 가져오기 켜기·끄기 */
+.sp-auto-me { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed rgba(0, 0, 0, .12); }
+.sp-auto-btn { border: 1px solid #b9b5c6; background: #fff; color: #24213c; border-radius: 999px; padding: 4px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.sp-auto-btn:hover { border-color: #4a3a9c; color: #4a3a9c; }
+html[data-theme="dark"] .sp-auto-me { border-top-color: rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .sp-auto-btn { background: #1e1b2b; color: #ebe8f5; border-color: #4a4560; }
+html[data-theme="dark"] .sp-auto-btn:hover { border-color: #a596f2; color: #a596f2; }

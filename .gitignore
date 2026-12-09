@@ -1,0 +1,18 @@
+# 비밀값이 들어 있는 설정 파일 (서버에만 둠)
+config.php
+spotify_config.php
+
+# 이 노트북에서만 쓰는 파일·폴더
+_backup/
+tools/
+Claude outputs/
+_tunnel.log
+_diag.txt
+_import.php
+서버열기.bat
+.vscode/
+deploy.log
+
+# 스포티파이 자동 가져오기 기록·잠금 파일 (_backup 안에 생기지만 혹시 몰라)
+autosync.log
+autosync.lock
